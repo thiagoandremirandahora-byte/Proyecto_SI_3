@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Grupos</title>
+    </h:head>
+    <h:body>
+        <p:button value="Volver" outcome="/dashboard" icon="pi pi-arrow-left" style="margin-bottom:10px"/>
+        <h1>Gestión de Grupos</h1>
+
+        <h:form id="formGrupo">
+            <p:growl id="msg" showDetail="true"/>
+            
+            <p:commandButton value="Nuevo" icon="pi pi-plus" actionListener="#{grupoBean.limpiar()}"
+                             update=":dialogoGrupo" oncomplete="PF('wdialogoGrupo').show()"/>
+
+            <p:dataTable value="#{grupoBean.listaGrupos}" var="g" stripedRows="true" style="margin-top:10px">
+                <p:column headerText="Código"><h:outputText value="#{g.codGrupo}" /></p:column>
+                <p:column headerText="Descripción"><h:outputText value="#{g.descripcion}" /></p:column>
+                <p:column headerText="Estado"><h:outputText value="#{g.estado}" /></p:column>
+                <p:column headerText="Acciones">
+                    <p:commandButton icon="pi pi-pencil" actionListener="#{grupoBean.seleccionar(g)}"
+                                     update=":dialogoGrupo" oncomplete="PF('wdialogoGrupo').show()"/>
+                    <p:commandButton icon="pi pi-trash" actionListener="#{grupoBean.setGrupo(g)}"
+                                     action="#{grupoBean.eliminar()}" update="formGrupo" styleClass="ui-button-danger">
+                         <p:confirm header="Confirmar" message="¿Eliminar?"/>
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+            
+            <p:confirmDialog global="true"><p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes"/></p:confirmDialog>
+        </h:form>
+
+        <p:dialog id="dialogoGrupo" widgetVar="wdialogoGrupo" header="Grupo" modal="true">
+            <h:form>
+                <p:panelGrid columns="2">
+                    <p:outputLabel value="Código"/> <p:inputText value="#{grupoBean.grupo.codGrupo}"/>
+                    <p:outputLabel value="Descripción"/> <p:inputText value="#{grupoBean.grupo.descripcion}"/>
+                    <p:outputLabel value="Observación"/> <p:inputText value="#{grupoBean.grupo.observacion}"/>
+                    <p:outputLabel value="Estado"/>
+                    <p:selectOneMenu value="#{grupoBean.grupo.estado}">
+                        <f:selectItem itemLabel="Activo" itemValue="Activo"/>
+                        <f:selectItem itemLabel="Baja" itemValue="Baja"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
+                <p:commandButton value="Guardar" actionListener="#{grupoBean.guardar()}" 
+                                 update=":formGrupo" oncomplete="PF('wdialogoGrupo').hide()"/>
+            </h:form>
+        </p:dialog>
+    </h:body>
+</html>

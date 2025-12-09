@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Dashboard - Sistema Construcción</title>
+        <style>
+            /* Reset básico */
+            body, html { margin: 0; padding: 0; height: 100%; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+            
+            .layout-wrapper { display: flex; height: 100vh; background-color: #f8f9fa; }
+            
+            /* --- ESTILO DEL SIDEBAR (MEJORADO) --- */
+            .sidebar { 
+                width: 260px; 
+                background-color: #1e293b; /* Azul oscuro moderno (Slate) */
+                color: #ffffff; 
+                display: flex;
+                flex-direction: column;
+                box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+            }
+            
+            .sidebar h3 {
+                text-align: center;
+                padding: 20px 0;
+                margin: 0;
+                background-color: #0f172a; /* Encabezado más oscuro */
+                color: #38bdf8; /* Texto celeste brillante */
+                border-bottom: 1px solid #334155;
+            }
+
+            /* Forzamos colores en el menú de PrimeFaces */
+            .sidebar .ui-menu { 
+                width: 100% !important; 
+                border: none !important; 
+                background: transparent !important; 
+            }
+            
+            .sidebar .ui-menuitem-link { 
+                padding: 10px 15px !important;
+            }
+            
+            /* Texto de los ítems en blanco */
+            .sidebar .ui-menuitem-text, .sidebar .ui-icon { 
+                color: #e2e8f0 !important; 
+            }
+            
+            /* Efecto Hover (Al pasar el mouse) */
+            .sidebar .ui-menuitem-link:hover { 
+                background-color: #334155 !important; 
+                border-radius: 0 !important;
+            }
+            
+            /* Títulos de submenú */
+            .sidebar .ui-submenu-label {
+                color: #94a3b8 !important;
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                font-weight: bold;
+                padding-left: 15px;
+                margin-top: 15px;
+            }
+
+            /* --- CONTENIDO PRINCIPAL --- */
+            .content { 
+                flex-grow: 1; 
+                padding: 20px; 
+                overflow-y: auto; 
+                background-color: #f1f5f9;
+            }
+            
+            .header-bar {
+                background-color: white;
+                padding: 15px 20px;
+                border-radius: 8px;
+                box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+                margin-bottom: 20px;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+            }
+            
+            h1, h2 { margin: 0; color: #334155; }
+        </style>
+    </h:head>
+    <h:body>
+        <div class="layout-wrapper">
+            <div class="sidebar">
+                <h3>CONSTRUCTORA</h3>
+                <h:form>
+                    <p:menu toggleable="true">
+                        <p:submenu label="Navegación">
+                            <p:menuitem value="Inicio" icon="pi pi-home" outcome="/dashboard"/>
+                        </p:submenu>
+                        
+                        <p:submenu label="Gestión">
+                            <p:menuitem value="Grupos" icon="pi pi-folder" outcome="/views/grupo/index"/>
+                            <p:menuitem value="Unidades" icon="pi pi-tags" outcome="/views/unidad/index"/>
+                            <p:menuitem value="Materiales" icon="pi pi-box" outcome="/views/material/index"/>
+                        </p:submenu>
+                        
+                        <p:submenu label="Utilidades">
+                            <p:menuitem value="Calculadora" icon="pi pi-calculator" outcome="/views/herramientas/calculadora"/>
+                        </p:submenu>
+                    </p:menu>
+                </h:form>
+            </div>
+
+            <div class="content">
+                <div class="header-bar">
+                    <h2>Bienvenido al Sistema</h2>
+                    <p:button value="Cerrar Sesión" icon="pi pi-power-off" styleClass="ui-button-outlined ui-button-danger"/>
+                </div>
+                
+                <p:card>
+                    <f:facet name="title">Estado del Proyecto</f:facet>
+                    <p>Seleccione una opción del menú lateral para comenzar a administrar los recursos.</p>
+                    <p><strong>Servidor:</strong> Apache Tomcat 10 (Jakarta EE 10)</p>
+                    <p><strong>Base de Datos:</strong> MySQL 8</p>
+                </p:card>
+            </div>
+        </div>
+    </h:body>
+</html>

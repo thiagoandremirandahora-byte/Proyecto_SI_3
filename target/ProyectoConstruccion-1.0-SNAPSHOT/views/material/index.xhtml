@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Materiales</title>
+    </h:head>
+    <h:body>
+        <p:button value="Volver" outcome="/dashboard" icon="pi pi-arrow-left" style="margin-bottom:10px"/>
+        <h1>Gestión de Materiales</h1>
+
+        <h:form id="formMat">
+            <p:growl id="msg" showDetail="true"/>
+            
+            <p:commandButton value="Nuevo Material" icon="pi pi-plus" 
+                             actionListener="#{materialBean.limpiar()}"
+                             update=":dialogoMat" oncomplete="PF('wdialogoMat').show()"/>
+
+            <p:dataTable value="#{materialBean.listaMateriales}" var="m" stripedRows="true" style="margin-top:10px">
+                <p:column headerText="Nombre Material" sortBy="#{m.nombre}">
+                    <h:outputText value="#{m.nombre}" />
+                </p:column>
+                <p:column headerText="Grupo" sortBy="#{m.grupo.descripcion}">
+                    <h:outputText value="#{m.grupo.descripcion}" />
+                </p:column>
+                <p:column headerText="Unidad">
+                    <h:outputText value="#{m.unidad.abreviatura}" />
+                </p:column>
+                
+                <p:column headerText="Operación" style="text-align: center">
+                    <p:commandButton icon="pi pi-search" styleClass="rounded-button ui-button-info ui-button-flat"
+                                     actionListener="#{materialBean.seleccionar(m)}"
+                                     update=":dialogoVer" oncomplete="PF('wdialogoVer').show()"
+                                     title="Ver Detalle"/>
+                    
+                    <p:commandButton icon="pi pi-pencil" styleClass="rounded-button ui-button-warning ui-button-flat"
+                                     actionListener="#{materialBean.seleccionar(m)}"
+                                     update=":dialogoMat" oncomplete="PF('wdialogoMat').show()"/>
+                    
+                    <p:commandButton icon="pi pi-trash" styleClass="rounded-button ui-button-danger ui-button-flat"
+                                     actionListener="#{materialBean.setMaterial(m)}"
+                                     action="#{materialBean.eliminar()}" update="formMat">
+                        <p:confirm header="Confirmar" message="¿Eliminar?"/>
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+            
+            <p:confirmDialog global="true"><p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes"/></p:confirmDialog>
+        </h:form>
+
+        <p:dialog id="dialogoMat" widgetVar="wdialogoMat" header="Datos Material" modal="true" width="400">
+            <h:form>
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                    <p:outputLabel value="Nombre"/> <p:inputText value="#{materialBean.material.nombre}" required="true"/>
+                    <p:outputLabel value="Cód. Correlativo"/> <p:inputText value="#{materialBean.material.codCorrelativo}"/>
+                    
+                    <p:outputLabel value="Grupo"/>
+                    <p:selectOneMenu value="#{materialBean.idGrupoSeleccionado}" required="true" filter="true">
+                        <f:selectItem itemLabel="Seleccione..." itemValue=""/>
+                        <f:selectItems value="#{materialBean.listaGrupos}" var="g" itemLabel="#{g.descripcion}" itemValue="#{g.id}"/>
+                    </p:selectOneMenu>
+                    
+                    <p:outputLabel value="Unidad"/>
+                    <p:selectOneMenu value="#{materialBean.idUnidadSeleccionada}" required="true" filter="true">
+                        <f:selectItem itemLabel="Seleccione..." itemValue=""/>
+                        <f:selectItems value="#{materialBean.listaUnidades}" var="u" itemLabel="#{u.abreviatura}" itemValue="#{u.id}"/>
+                    </p:selectOneMenu>
+                    
+                    <p:outputLabel value="Estado"/>
+                    <p:selectOneMenu value="#{materialBean.material.estado}">
+                        <f:selectItem itemLabel="Activo" itemValue="Activo"/>
+                        <f:selectItem itemLabel="Baja" itemValue="Baja"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
+                <p:commandButton value="Guardar" actionListener="#{materialBean.guardar()}" 
+                                 update=":formMat" oncomplete="if(!args.validationFailed) PF('wdialogoMat').hide()"/>
+            </h:form>
+        </p:dialog>
+
+        <p:dialog id="dialogoVer" widgetVar="wdialogoVer" header="Detalle del Producto" modal="true" width="350">
+            <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                <h:outputText value="ID:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.id}" />
+                
+                <h:outputText value="Nombre:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.nombre}" />
+                
+                <h:outputText value="Código:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.codCorrelativo}" />
+
+                <h:outputText value="Grupo:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.grupo.descripcion}" />
+                
+                <h:outputText value="Unidad:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.unidad.descripcion} (#{materialBean.material.unidad.abreviatura})" />
+                
+                <h:outputText value="Fecha Creación:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.fechaCreacion}">
+                    <f:convertDateTime pattern="dd/MM/yyyy" type="date"/>
+                </h:outputText>
+                
+                <h:outputText value="Estado:" style="font-weight:bold"/>
+                <h:outputText value="#{materialBean.material.estado}" />
+            </p:panelGrid>
+            <f:facet name="footer">
+                <p:commandButton value="Cerrar" onclick="PF('wdialogoVer').hide()" type="button"/>
+            </f:facet>
+        </p:dialog>
+
+    </h:body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Unidades</title>
+    </h:head>
+    <h:body>
+        <p:button value="Volver" outcome="/dashboard" icon="pi pi-arrow-left" style="margin-bottom:10px"/>
+        <h1>Gestión de Unidades</h1>
+
+        <h:form id="formUnidad">
+            <p:growl id="msg" showDetail="true"/>
+            <p:commandButton value="Nuevo" icon="pi pi-plus" actionListener="#{unidadBean.limpiar()}"
+                             update=":dialogoUnidad" oncomplete="PF('wdialogoUnidad').show()"/>
+
+            <p:dataTable value="#{unidadBean.listaUnidades}" var="u" stripedRows="true" style="margin-top:10px">
+                <p:column headerText="Abreviatura"><h:outputText value="#{u.abreviatura}" /></p:column>
+                <p:column headerText="Descripción"><h:outputText value="#{u.descripcion}" /></p:column>
+                <p:column headerText="Acciones">
+                    <p:commandButton icon="pi pi-pencil" actionListener="#{unidadBean.seleccionar(u)}"
+                                     update=":dialogoUnidad" oncomplete="PF('wdialogoUnidad').show()"/>
+                    <p:commandButton icon="pi pi-trash" actionListener="#{unidadBean.setUnidad(u)}"
+                                     action="#{unidadBean.eliminar()}" update="formUnidad" styleClass="ui-button-danger">
+                        <p:confirm header="Confirmar" message="¿Eliminar?"/>
+                    </p:commandButton>
+                </p:column>
+            </p:dataTable>
+            <p:confirmDialog global="true"><p:commandButton value="Sí" type="button" styleClass="ui-confirmdialog-yes"/></p:confirmDialog>
+        </h:form>
+
+        <p:dialog id="dialogoUnidad" widgetVar="wdialogoUnidad" header="Unidad" modal="true">
+            <h:form>
+                <p:panelGrid columns="2">
+                    <p:outputLabel value="Abreviatura"/> <p:inputText value="#{unidadBean.unidad.abreviatura}"/>
+                    <p:outputLabel value="Descripción"/> <p:inputText value="#{unidadBean.unidad.descripcion}"/>
+                    <p:outputLabel value="Estado"/>
+                    <p:selectOneMenu value="#{unidadBean.unidad.estado}">
+                        <f:selectItem itemLabel="Activo" itemValue="Activo"/>
+                        <f:selectItem itemLabel="Baja" itemValue="Baja"/>
+                    </p:selectOneMenu>
+                </p:panelGrid>
+                <p:commandButton value="Guardar" actionListener="#{unidadBean.guardar()}" 
+                                 update=":formUnidad" oncomplete="PF('wdialogoUnidad').hide()"/>
+            </h:form>
+        </p:dialog>
+    </h:body>
+</html>

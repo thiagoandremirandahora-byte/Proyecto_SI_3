@@ -1,0 +1,12 @@
+com\uns\entities\Unidad.class
+com\uns\dao\DAO.class
+com\uns\entities\Grupo.class
+com\uns\controller\MaterialBean.class
+com\uns\dao\GrupoDao.class
+com\uns\controller\UnidadBean.class
+com\uns\controller\GrupoBean.class
+com\uns\dao\UnidadDao.class
+com\uns\util\JPAFactory.class
+com\uns\dao\MaterialDao.class
+com\uns\controller\CalculadoraBean.class
+com\uns\entities\Material.class

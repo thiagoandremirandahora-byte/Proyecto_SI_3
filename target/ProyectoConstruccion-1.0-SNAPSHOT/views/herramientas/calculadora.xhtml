@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="jakarta.faces.html"
+      xmlns:p="http://primefaces.org/ui"
+      xmlns:f="jakarta.faces.core">
+    <h:head>
+        <title>Calculadora</title>
+        <style>
+            body { font-family: sans-serif; background-color: #f4f4f4; padding: 20px; }
+        </style>
+    </h:head>
+    <h:body>
+        <p:button value="Volver al Dashboard" outcome="/dashboard" icon="pi pi-arrow-left" style="margin-bottom:20px"/>
+        
+        <p:card style="width: 400px; margin: 0 auto; text-align: center;">
+            <f:facet name="title">Calculadora Simple</f:facet>
+            
+            <h:form>
+                <p:panelGrid columns="2" layout="grid" styleClass="ui-fluid">
+                    <p:outputLabel value="Número 1:"/>
+                    <p:inputNumber value="#{calculadoraBean.num1}" decimalPlaces="2"/>
+                    
+                    <p:outputLabel value="Número 2:"/>
+                    <p:inputNumber value="#{calculadoraBean.num2}" decimalPlaces="2"/>
+                    
+                    <p:outputLabel value="Resultado:" style="font-weight: bold; font-size: 1.2em;"/>
+                    
+                    <h:outputText value="#{calculadoraBean.resultado}" style="font-weight: bold; font-size: 1.2em; color: blue;">
+                         <f:convertNumber pattern="#0.00" />
+                    </h:outputText>
+                </p:panelGrid>
+                
+                <p:separator/>
+                
+                <div style="display: flex; gap: 5px; justify-content: center;">
+                    <p:commandButton value="+" actionListener="#{calculadoraBean.sumar()}" update="@form"/>
+                    <p:commandButton value="-" actionListener="#{calculadoraBean.restar()}" update="@form" styleClass="ui-button-secondary"/>
+                    <p:commandButton value="x" actionListener="#{calculadoraBean.multiplicar()}" update="@form" styleClass="ui-button-success"/>
+                    <p:commandButton value="/" actionListener="#{calculadoraBean.dividir()}" update="@form" styleClass="ui-button-warning"/>
+                </div>
+            </h:form>
+        </p:card>
+    </h:body>
+</html>
